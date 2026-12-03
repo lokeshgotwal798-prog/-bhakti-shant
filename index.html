@@ -1,0 +1,209 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bhakti Shant</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 20px;
+  min-height: 100vh;
+  font-family: sans-serif;
+  text-align: center;
+  color: #842653;
+  background: linear-gradient(135deg,#ffe0b2,#ffb6c1);
+}
+
+h1 {
+  font-size: 30px;
+}
+
+.box {
+  background: white;
+  padding: 22px;
+  border-radius: 25px;
+  max-width: 450px;
+  margin: 20px auto;
+  box-shadow: 0 5px 20px #0002;
+}
+
+button {
+  padding: 13px 17px;
+  margin: 5px;
+  border: none;
+  border-radius: 12px;
+  background: #d93683;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+button:active {
+  transform: scale(.96);
+}
+
+.count {
+  font-size: 65px;
+  margin: 20px;
+  font-weight: bold;
+}
+
+.names button {
+  min-width: 125px;
+}
+
+#message {
+  font-weight: bold;
+  color: #d93683;
+  min-height: 25px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🙏 Bhakti Shant 🙏</h1>
+<p>प्रेम से जपें भगवान का नाम</p>
+
+<div class="box">
+
+<h2 id="heading">🙏 राधे राधे 🙏</h2>
+
+<div class="count" id="count">0</div>
+
+<button onclick="addCount()">
+🙏 नाम जपें
+</button>
+
+<button onclick="resetCount()">
+रीसेट
+</button>
+
+<h3 id="mala">माला: 0 पूरी | 0 / 1100</h3>
+
+<p id="total">कुल जप: 0</p>
+
+<p id="message"></p>
+
+</div>
+
+<div class="box names">
+
+<h3>अपना नाम-जप चुनें</h3>
+
+<button onclick="choose('krishna')">
+🙏 श्री कृष्ण
+</button>
+
+<button onclick="choose('ram')">
+🚩 श्री राम
+</button>
+
+<button onclick="choose('shiv')">
+🔱 शिवजी
+</button>
+
+<button onclick="choose('hanuman')">
+🙏 हनुमान जी
+</button>
+
+</div>
+
+<script>
+
+const names = {
+  krishna: "🙏 राधे राधे 🙏",
+  ram: "🚩 जय श्री राम 🚩",
+  shiv: "🔱 ॐ नमः शिवाय 🔱",
+  hanuman: "🙏 जय श्री हनुमान 🙏"
+};
+
+const TARGET = 1100;
+
+let selected = "krishna";
+
+let counts = {};
+
+try {
+  counts = JSON.parse(
+    localStorage.getItem("bhaktiCounts") || "{}"
+  );
+} catch(e) {
+  counts = {};
+}
+
+function save() {
+  localStorage.setItem(
+    "bhaktiCounts",
+    JSON.stringify(counts)
+  );
+}
+
+function choose(name) {
+  selected = name;
+  document.getElementById("message").innerText = "";
+  show();
+}
+
+function addCount() {
+
+  let oldCount = counts[selected] || 0;
+
+  counts[selected] = oldCount + 1;
+
+  save();
+  show();
+
+  if (counts[selected] % TARGET === 0) {
+    document.getElementById("message").innerText =
+      "🙏 जय हो! आपकी 1100 नाम-जप की माला पूरी हुई! 🙏";
+  } else {
+    document.getElementById("message").innerText = "";
+  }
+}
+
+function resetCount() {
+
+  if (confirm("क्या आप इस भगवान की गिनती रीसेट करना चाहते हैं?")) {
+    counts[selected] = 0;
+    save();
+    show();
+
+    document.getElementById("message").innerText =
+      "गिनती रीसेट हो गई।";
+  }
+}
+
+function show() {
+
+  let n = counts[selected] || 0;
+
+  let complete = Math.floor(n / TARGET);
+  let current = n % TARGET;
+
+  document.getElementById("heading").innerText =
+    names[selected];
+
+  document.getElementById("count").innerText = n;
+
+  document.getElementById("mala").innerText =
+    "माला: " + complete + " पूरी | " +
+    current + " / " + TARGET;
+
+  document.getElementById("total").innerText =
+    "कुल जप: " + n;
+}
+
+show();
+
+</script>
+
+</body>
+</html>
