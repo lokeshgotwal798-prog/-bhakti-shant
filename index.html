@@ -1,208 +1,240 @@
-
 <!DOCTYPE html>
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Bhakti Shant</title>
-
+<title>Bhakti Shant - भक्ति और नाम जाप</title>
 <style>
-* {
-  box-sizing: border-box;
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:sans-serif;
+ text-align:center;
+ color:#542047;
+ background:linear-gradient(135deg,#fff1d6,#ffd5df,#eadcff);
 }
-
-body {
-  margin: 0;
-  padding: 20px;
-  min-height: 100vh;
-  font-family: sans-serif;
-  text-align: center;
-  color: #842653;
-  background: linear-gradient(135deg,#ffe0b2,#ffb6c1);
+header{
+ padding:35px 15px;
+ background:linear-gradient(135deg,#8e245d,#e66b83);
+ color:white;
+ border-radius:0 0 35px 35px;
 }
-
-h1 {
-  font-size: 30px;
+header h1{font-size:34px;margin:5px}
+header p{font-size:17px}
+nav{
+ position:sticky;top:0;
+ background:#fff8;
+ padding:12px;
+ backdrop-filter:blur(10px);
+ z-index:5;
 }
-
-.box {
-  background: white;
-  padding: 22px;
-  border-radius: 25px;
-  max-width: 450px;
-  margin: 20px auto;
-  box-shadow: 0 5px 20px #0002;
+nav a{
+ color:#842653;
+ text-decoration:none;
+ font-weight:bold;
+ margin:0 9px;
 }
-
-button {
-  padding: 13px 17px;
-  margin: 5px;
-  border: none;
-  border-radius: 12px;
-  background: #d93683;
-  color: white;
-  font-size: 16px;
-  cursor: pointer;
+section{padding:20px 12px}
+.box{
+ background:#ffffffed;
+ padding:22px;
+ border-radius:25px;
+ max-width:470px;
+ margin:18px auto;
+ box-shadow:0 7px 22px #54204720;
 }
-
-button:active {
-  transform: scale(.96);
+h2{color:#a12c68}
+.count{
+ font-size:58px;
+ font-weight:bold;
+ color:#d93683;
+ margin:15px;
 }
-
-.count {
-  font-size: 65px;
-  margin: 20px;
-  font-weight: bold;
+button{
+ border:0;
+ padding:13px 18px;
+ margin:6px;
+ border-radius:14px;
+ background:#d93683;
+ color:white;
+ font-size:16px;
+ font-weight:bold;
 }
-
-.names button {
-  min-width: 125px;
+button:active{transform:scale(.96)}
+.names{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:10px;
 }
-
-#message {
-  font-weight: bold;
-  color: #d93683;
-  min-height: 25px;
+.names button{margin:0;background:#8e4db1}
+#message{
+ color:#d93683;
+ font-weight:bold;
+ min-height:25px;
+}
+.devotional{
+ font-size:42px;
+ margin:8px;
+}
+.song{
+ background:#fff;
+ border-radius:15px;
+ padding:15px;
+ margin:12px 0;
+}
+.song h3{color:#a12c68}
+footer{
+ background:#8e245d;
+ color:white;
+ padding:25px;
+ margin-top:25px;
 }
 </style>
 </head>
 
 <body>
 
-<h1>🙏 Bhakti Shant 🙏</h1>
-<p>प्रेम से जपें भगवान का नाम</p>
+<header>
+ <div class="devotional">🙏 🪷 🦚</div>
+ <h1>Bhakti Shant</h1>
+ <p>प्रेम से जपें भगवान का नाम</p>
+ <p>🌸 भक्ति • शांति • श्रद्धा 🌸</p>
+</header>
 
-<div class="box">
+<nav>
+ <a href="#home">होम</a>
+ <a href="#jap">नाम जाप</a>
+ <a href="#bhajan">भजन</a>
+</nav>
 
-<h2 id="heading">🙏 राधे राधे 🙏</h2>
+<section id="home">
+ <div class="box">
+  <div class="devotional">🪔</div>
+  <h2>आपका स्वागत है</h2>
+  <p>ईश्वर का नाम मन को शांति और जीवन को सकारात्मकता देता है।</p>
+  <p><b>🙏 राधे राधे 🙏</b></p>
+ </div>
+</section>
 
-<div class="count" id="count">0</div>
+<section id="jap">
+ <div class="box">
+  <h2 id="heading">🙏 राधे राधे 🙏</h2>
+  <div class="count" id="count">0</div>
 
-<button onclick="addCount()">
-🙏 नाम जपें
-</button>
+  <button onclick="addCount()">🙏 नाम जपें</button>
+  <button onclick="resetCount()">रीसेट</button>
 
-<button onclick="resetCount()">
-रीसेट
-</button>
+  <h3 id="mala">माला: 0 पूरी | 0 / 1100</h3>
+  <p id="total">कुल जप: 0</p>
+  <p id="message"></p>
 
-<h3 id="mala">माला: 0 पूरी | 0 / 1100</h3>
+  <hr>
 
-<p id="total">कुल जप: 0</p>
+  <h3>अपना नाम-जप चुनें</h3>
+  <div class="names">
+   <button onclick="choose('krishna')">🦚 श्री कृष्ण</button>
+   <button onclick="choose('ram')">🚩 श्री राम</button>
+   <button onclick="choose('shiv')">🔱 शिवजी</button>
+   <button onclick="choose('hanuman')">🙏 हनुमान जी</button>
+  </div>
+ </div>
+</section>
 
-<p id="message"></p>
+<section id="bhajan">
+ <div class="box">
+  <h2>🪔 भजन और आरती</h2>
 
-</div>
+  <div class="song">
+   <h3>🦚 श्री कृष्ण भजन</h3>
+   <p>राधे राधे बोलो, मन में प्रेम जगाओ।</p>
+  </div>
 
-<div class="box names">
+  <div class="song">
+   <h3>🚩 श्री राम भजन</h3>
+   <p>जय श्री राम का नाम लेकर जीवन सफल बनाओ।</p>
+  </div>
 
-<h3>अपना नाम-जप चुनें</h3>
+  <div class="song">
+   <h3>🔱 शिव भक्ति</h3>
+   <p>ॐ नमः शिवाय का पावन जाप करें।</p>
+  </div>
 
-<button onclick="choose('krishna')">
-🙏 श्री कृष्ण
-</button>
+  <div class="song">
+   <h3>🙏 हनुमान भक्ति</h3>
+   <p>जय श्री हनुमान, जय बजरंगबली।</p>
+  </div>
+ </div>
+</section>
 
-<button onclick="choose('ram')">
-🚩 श्री राम
-</button>
-
-<button onclick="choose('shiv')">
-🔱 शिवजी
-</button>
-
-<button onclick="choose('hanuman')">
-🙏 हनुमान जी
-</button>
-
-</div>
+<footer>
+ <h2 style="color:white">🙏 Bhakti Shant 🙏</h2>
+ <p>ईश्वर की भक्ति ही सच्ची शांति है।</p>
+ <p>🌸 राधे राधे 🌸</p>
+</footer>
 
 <script>
-
-const names = {
-  krishna: "🙏 राधे राधे 🙏",
-  ram: "🚩 जय श्री राम 🚩",
-  shiv: "🔱 ॐ नमः शिवाय 🔱",
-  hanuman: "🙏 जय श्री हनुमान 🙏"
+const names={
+ krishna:"🙏 राधे राधे 🙏",
+ ram:"🚩 जय श्री राम 🚩",
+ shiv:"🔱 ॐ नमः शिवाय 🔱",
+ hanuman:"🙏 जय श्री हनुमान 🙏"
 };
 
-const TARGET = 1100;
+const TARGET=1100;
+let selected="krishna";
+let counts={};
 
-let selected = "krishna";
-
-let counts = {};
-
-try {
-  counts = JSON.parse(
-    localStorage.getItem("bhaktiCounts") || "{}"
-  );
-} catch(e) {
-  counts = {};
+try{
+ counts=JSON.parse(localStorage.getItem("bhaktiCounts")||"{}");
+}catch(e){
+ counts={};
 }
 
-function save() {
-  localStorage.setItem(
-    "bhaktiCounts",
-    JSON.stringify(counts)
-  );
+function save(){
+ localStorage.setItem("bhaktiCounts",JSON.stringify(counts));
 }
 
-function choose(name) {
-  selected = name;
-  document.getElementById("message").innerText = "";
-  show();
+function choose(name){
+ selected=name;
+ document.getElementById("message").innerText="";
+ show();
 }
 
-function addCount() {
+function addCount(){
+ counts[selected]=(counts[selected]||0)+1;
+ save();
+ show();
 
-  let oldCount = counts[selected] || 0;
+ if(counts[selected]%TARGET===0){
+  document.getElementById("message").innerText=
+  "🙏 जय हो! आपकी 1100 नाम-जप की माला पूरी हुई! 🙏";
+ }else{
+  document.getElementById("message").innerText="";
+ }
+}
 
-  counts[selected] = oldCount + 1;
-
+function resetCount(){
+ if(confirm("क्या आप इस भगवान की गिनती रीसेट करना चाहते हैं?")){
+  counts[selected]=0;
   save();
   show();
-
-  if (counts[selected] % TARGET === 0) {
-    document.getElementById("message").innerText =
-      "🙏 जय हो! आपकी 1100 नाम-जप की माला पूरी हुई! 🙏";
-  } else {
-    document.getElementById("message").innerText = "";
-  }
+  document.getElementById("message").innerText="गिनती रीसेट हो गई।";
+ }
 }
 
-function resetCount() {
+function show(){
+ let n=counts[selected]||0;
+ let complete=Math.floor(n/TARGET);
+ let current=n%TARGET;
 
-  if (confirm("क्या आप इस भगवान की गिनती रीसेट करना चाहते हैं?")) {
-    counts[selected] = 0;
-    save();
-    show();
-
-    document.getElementById("message").innerText =
-      "गिनती रीसेट हो गई।";
-  }
-}
-
-function show() {
-
-  let n = counts[selected] || 0;
-
-  let complete = Math.floor(n / TARGET);
-  let current = n % TARGET;
-
-  document.getElementById("heading").innerText =
-    names[selected];
-
-  document.getElementById("count").innerText = n;
-
-  document.getElementById("mala").innerText =
-    "माला: " + complete + " पूरी | " +
-    current + " / " + TARGET;
-
-  document.getElementById("total").innerText =
-    "कुल जप: " + n;
+ document.getElementById("heading").innerText=names[selected];
+ document.getElementById("count").innerText=n;
+ document.getElementById("mala").innerText=
+ "माला: "+complete+" पूरी | "+current+" / "+TARGET;
+ document.getElementById("total").innerText="कुल जप: "+n;
 }
 
 show();
-
 </script>
 
 </body>
